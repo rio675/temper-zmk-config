@@ -5,7 +5,32 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: v0.2.1
+      # 理由: 接続修正を含む2026-11-16時点のmainを固定し、再ビルド時の意図しない更新を防ぐ。
+      revision: 4de313367288aad5aeaa1243890e40dc813f7008
       import: app/west.yml
+    # 理由: 親機停止を直すZephyr修正も固定する。除外一覧は上記ZMKのapp/west.ymlと同じ。
+    - name: zephyr
+      remote: zmkfirmware
+      revision: 10ba6d0cb38bc3d258775d27982f707599320085
+      clone-depth: 1
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
   self:
     path: config
